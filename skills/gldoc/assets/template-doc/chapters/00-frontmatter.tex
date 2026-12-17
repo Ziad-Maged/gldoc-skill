@@ -1,0 +1,121 @@
+% =====================================================================
+%  Front matter: title page, reading guide (visual language), verification
+%  baseline, tables of contents. Roman page numbers until the first Part.
+% =====================================================================
+
+% ------------------------------------------------------------ title page
+% The dark band holds a decorative "constellation": one hub and the pieces around it.
+% Replace the icons and colours with the subject's own (one per component/project).
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Sidebar] (current page.north west) rectangle ([yshift=-13.2cm]current page.north east);
+  \shade[left color=Accent,right color=AccentTwo] ([yshift=-13.2cm]current page.north west) rectangle ([yshift=-13.55cm]current page.north east);
+  \coordinate (hub) at ([xshift=-4.3cm,yshift=-5.2cm]current page.north east);
+  \foreach \a/\c/\ic in {90/Success/\faDesktop,150/Info/\faUsers,210/Warning/\faCogs,270/Danger/\faDatabase,330/AccentTwo/\faCloud,30/Accent/\faBook}{
+    \draw[SidebarLine,line width=1pt] (hub) -- ++(\a:2.9);
+    \node[circle,fill=SidebarRaised,draw=\c,line width=1.2pt,text=white,minimum size=9.5mm,font=\normalsize] at ($(hub)+(\a:2.9)$) {\ic};
+  }
+  \node[circle,fill=AccentTwo,text=white,minimum size=15mm,font=\LARGE] at (hub) {\faServer};
+  \node[anchor=north west,text=AccentBorder,font=\sffamily\bfseries\small] at ([xshift=2.2cm,yshift=-2.2cm]current page.north west) {\MakeUppercase{\docshorttitle}};
+  % Title block: each element hangs below the previous one, so a long title (3 lines) pushes the rest down.
+  % The \par inside the node text makes the no-hyphenation setting apply (TikZ ends the paragraph outside its group).
+  \node[anchor=north west,text=white,font=\sffamily\bfseries\fontsize{34}{38}\selectfont,align=left,text width=10.5cm,inner sep=0pt]
+    (ttl) at ([xshift=2.2cm,yshift=-3.2cm]current page.north west) {\hyphenpenalty=10000\exhyphenpenalty=10000 \doctitle\par};
+  \node[anchor=north west,text=SidebarInk,font=\sffamily\Large,align=left,text width=10.5cm,inner sep=0pt]
+    (sub) at ([yshift=-6mm]ttl.south west) {\hyphenpenalty=10000 \docsubtitle\par};
+  \node[anchor=north west,fill=InfoSoft,text=InfoInk,rounded corners=1.5mm,font=\sffamily\bfseries\small,inner sep=2.2mm]
+    (badge) at ([yshift=-8mm]sub.south west) {\faCode\hspace{0.5em}Describes the system exactly as it is \textperiodcentered\ drift is logged, never hidden};
+  \node[anchor=north west,text=SidebarInk,font=\sffamily\small,align=left,inner sep=0pt] at ([yshift=-6mm]badge.south west)
+    {Version \docversion\ \textperiodcentered\ \docdate};
+\end{tikzpicture}
+\vspace*{13.3cm}
+
+\sffamily
+\begin{tabular}{@{}L{4.2cm}L{10.5cm}@{}}
+{\color{InkSoft}\faUsers\hspace{0.5em}Audience} & \docaudience\\[4pt]
+{\color{InkSoft}\faCheckDouble\hspace{0.5em}Verified against} & The sources listed in \emph{Verification baseline} (page~\pageref{sec:baseline})\\[4pt]
+{\color{InkSoft}\faCodeBranch\hspace{0.5em}Version} & \docversion\ \textperiodcentered\ \docdate\ (revision history in Appendix~\ref{app:history})\\[4pt]
+{\color{InkSoft}\faUserEdit\hspace{0.5em}Author} & \docauthor\\
+\end{tabular}
+
+\vfill
+{\color{InkFaint}\footnotesize Environment variables and secrets appear by name only; no secret value is ever printed.}
+\end{titlepage}
+
+\pagenumbering{roman}
+
+% --------------------------------------------------------- reading guide
+\chapter*{How to read this document}
+\addcontentsline{toc}{chapter}{How to read this document}
+\markboth{How to read this document}{}
+
+Every chapter opens with an \emph{At a glance} box and closes its sections with the files that implement them. Figures come first; prose explains what the figure cannot.
+
+\subsubsection*{Visual language}
+The same colours and badges are used in every figure and table.
+
+\begin{center}
+\small
+\begin{tabular}{@{}L{7.4cm}L{7.0cm}@{}}
+\toprule
+\hrow \hd{Badge} & \hd{Meaning}\\
+\midrule
+\mGET\ \mPOST\ \mPUT\ \mPATCH\ \mDELETE & HTTP method of a route\\
+\LOW\ \MEDIUM\ \HIGH\ \CRITICAL & Severity of a known issue\\
+\NOTSTARTED\ \INPROGRESS\ \DONE & Status of a phase or task\\
+\TOCONFIRM & A claim that still needs a running system or a decision to confirm\\
+\code{src/app.js} & File path, identifier or code\\
+\env{DATABASE_URL} & Environment variable (only names appear, never values)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}
+  \node[svc,minimum width=20mm] (s) at (0,0) {Service};
+  \node[store,minimum width=16mm] (st) at (2.9,0) {Database};
+  \node[box,minimum width=20mm] (c) at (5.8,0) {Component};
+  \node[muted,minimum width=20mm] (e) at (8.7,0) {External};
+  \node[decision,text width=15mm] (d) at (11.5,0) {Decision};
+  \draw[aflow] (13.4,0.35) -- ++(1.2,0) node[right,font=\sffamily\scriptsize,text=InkSoft] {request};
+  \draw[bflow] (13.4,0) -- ++(1.2,0) node[right,font=\sffamily\scriptsize,text=InkSoft] {external call};
+  \draw[async] (13.4,-0.35) -- ++(1.2,0) node[right,font=\sffamily\scriptsize,text=InkSoft] {optional / later};
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Shapes used in the diagrams.}
+\label{fig:shapes}
+\end{figure}
+
+\subsubsection*{Callouts}
+\begin{inferbox}
+Marks a statement that the code implies but does not prove, such as how a service is hosted.
+\end{inferbox}
+\begin{filebox}
+Lists the files that implement the section above it.
+\end{filebox}
+\begin{notebox}
+A caveat or something easy to get wrong. Known issues get an \code{issuebox} and a row in Appendix~\ref{app:issues}.
+\end{notebox}
+
+% --------------------------------------------------- verification baseline
+\section*{Verification baseline}
+\label{sec:baseline}
+Every statement in this version was checked against the sources below. When one moves on, re-verify the chapters it touches (the chapter map is in \code{CLAUDE.md}) and update this table.
+\begin{center}
+\small
+\begin{tabular}{@{}L{5.4cm}L{2.6cm}L{2.4cm}L{3.8cm}@{}}
+\toprule
+\hrow \hd{Source} & \hd{Branch} & \hd{Commit} & \hd{Commit date}\\
+\midrule
+@@BASELINE_ROW@@
+\bottomrule
+\end{tabular}
+\end{center}
+
+\tableofcontents
+\listoffigures
+\listoftables
+\cleardoublepage
+\pagenumbering{arabic}

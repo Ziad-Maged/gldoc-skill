@@ -1,0 +1,371 @@
+% =====================================================================
+%  gldoc-core.tex: the class-neutral part of the gldoc house style.
+%  Loaded by gldoc-doc.tex (report class) and gldoc-slides.tex (beamer).
+%  Expects: xcolor already loaded (with the `table` option) and a palette
+%  (style/gldoc-palette.tex) already input. Engine: pdflatex.
+%  Do not edit a project's copy casually: fix the skill (gldoc/assets/style) and re-copy.
+% =====================================================================
+\usepackage{etoolbox}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\usepackage{amsmath,amssymb}
+
+% ---------------------------------------------------------------- fonts
+\usepackage[sfdefault]{inter}
+\usepackage[scale=0.84]{sourcecodepro}
+
+% ------------------------------------------------------- derived colours
+\colorlet{CodeInk}{AccentInk}
+\colorlet{AccentTwoSoft}{AccentTwo!10!white}
+\colorlet{AccentTwoInk}{AccentTwo!72!Ink}
+\colorlet{AccentTwoBorder}{AccentTwo!35!white}
+\colorlet{SidebarSoft}{Sunken}
+\colorlet{SidebarInkDark}{Ink}
+
+% -------------------------------------------------------------- packages
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{shapes.multipart,positioning,arrows.meta,shapes.geometric,shapes.misc,shapes.symbols,fit,backgrounds,calc,decorations.pathreplacing,shadows,matrix,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage[most]{tcolorbox}
+\usepackage{listings}
+\usepackage{fontawesome5}
+% fontawesome5 has no \faXxxAlt commands for the "-alt" icons: alias them here
+% (tools/check_tex.py reports any icon that is neither defined nor aliased).
+\providecommand{\faExchangeAlt}{\faIcon{exchange-alt}}
+\providecommand{\faCompressArrowsAlt}{\faIcon{compress-arrows-alt}}
+\providecommand{\faShieldAlt}{\faIcon{shield-alt}}
+\providecommand{\faTrashAlt}{\faIcon{trash-alt}}
+\providecommand{\faSyncAlt}{\faIcon{sync-alt}}
+\providecommand{\faTachometerAlt}{\faIcon{tachometer-alt}}
+\providecommand{\faFileAlt}{\faIcon{file-alt}}
+\providecommand{\faSignInAlt}{\faIcon{sign-in-alt}}
+\providecommand{\faSignOutAlt}{\faIcon{sign-out-alt}}
+\providecommand{\faCalendarAlt}{\faIcon{calendar-alt}}
+\providecommand{\faTicketAlt}{\faIcon{ticket-alt}}
+\providecommand{\faLongArrowAltRight}{\faIcon{long-arrow-alt-right}}
+\providecommand{\faArrowAltCircleRight}{\faIcon{arrow-alt-circle-right}}
+\providecommand{\faMapMarkerAlt}{\faIcon{map-marker-alt}}
+\providecommand{\faUserAlt}{\faIcon{user-alt}}
+\providecommand{\faExternalLinkAlt}{\faIcon{external-link-alt}}
+\providecommand{\faCloudUploadAlt}{\faIcon{cloud-upload-alt}}
+\providecommand{\faMobileAlt}{\faIcon{mobile-alt}}
+\providecommand{\faShareAlt}{\faIcon{share-alt}}
+\usepackage{newunicodechar}
+\usepackage{url}
+\usepackage{xurl}
+\usepackage{dirtree}
+\usepackage{pifont}
+
+% ----------------------------------------------------------- unicode net
+% pdflatex cannot print these directly; extend the list when the lint or the log complains.
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{←}{\ensuremath{\leftarrow}}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{≠}{\ensuremath{\neq}}
+\newunicodechar{∉}{\ensuremath{\notin}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{×}{\texttimes}
+\newunicodechar{•}{\textbullet}
+\newunicodechar{±}{\textpm}
+\newunicodechar{−}{\textminus}
+\newunicodechar{·}{\textperiodcentered}
+\newunicodechar{…}{\ldots}
+
+% ------------------------------------------------------- inline helpers
+% \code and \env are url-based: they break anywhere and keep spaces, but print
+% macros literally and garble non-ASCII, % and #.
+\DeclareUrlCommand\code{\def\UrlFont{\ttfamily\color{CodeInk}}}
+\DeclareUrlCommand\env{\def\UrlFont{\ttfamily\bfseries\color{AccentTwo!85!Ink}}}
+\robustify{\code}\robustify{\env}
+\newcommand{\term}[1]{\textbf{\color{AccentInk}#1}}
+\newcommand{\dsec}[1]{{\color{InkSoft}\S#1}}
+\newcommand{\proj}[1]{\textsf{\bfseries #1}}
+\newcommand{\fileref}[2]{\code{#1}\,{\color{InkFaint}\scriptsize:#2}}
+\newcommand{\chref}[1]{Chapter~\ref{#1}}
+% \rawinput{file}: the expandable TeX primitive \input, to pull generated rows into an xltabular body.
+\newcommand{\rawinput}[1]{\csname @@input\endcsname #1 }
+
+% ------------------------------------------------------ pills / badges
+% \pill{bg}{fg}{text}: robust, fine in captions and tables, NOT in section titles.
+\DeclareRobustCommand{\pill}[3]{\tikz[baseline=(p.base)]\node[inner xsep=3pt,inner ysep=1.4pt,rounded corners=2pt,fill=#1,text=#2,font=\sffamily\bfseries\scriptsize](p){\vphantom{Ag}#3};}
+% levels
+\newcommand{\LOW}{\pill{SuccessSoft}{SuccessInk}{LOW}}
+\newcommand{\MEDIUM}{\pill{WarningSoft}{WarningInk}{MEDIUM}}
+\newcommand{\HIGH}{\pill{DangerSoft}{DangerInk}{HIGH}}
+\newcommand{\CRITICAL}{\pill{DangerInk}{white}{CRITICAL}}
+% reversibility
+\newcommand{\REV}{\pill{SuccessSoft}{SuccessInk}{REVERSIBLE}}
+\newcommand{\PART}{\pill{WarningSoft}{WarningInk}{PARTIAL}}
+\newcommand{\IRREV}{\pill{DangerSoft}{DangerInk}{IRREVERSIBLE}}
+\newcommand{\READ}{\pill{Sunken}{InkSoft}{READ}}
+% log severities
+\newcommand{\sevError}{\pill{DangerSoft}{DangerInk}{error}}
+\newcommand{\sevWarn}{\pill{WarningSoft}{WarningInk}{warn}}
+\newcommand{\sevInfo}{\pill{InfoSoft}{InfoInk}{info}}
+\newcommand{\sevDebug}{\pill{Sunken}{InkSoft}{debug}}
+\newcommand{\sevCritical}{\pill{DangerInk}{white}{critical}}
+% status
+\newcommand{\NOTSTARTED}{\pill{Sunken}{InkSoft}{Not started}}
+\newcommand{\INPROGRESS}{\pill{WarningSoft}{WarningInk}{In progress}}
+\newcommand{\DONE}{\pill{SuccessSoft}{SuccessInk}{Done}}
+\newcommand{\TOCONFIRM}{\pill{WarningSoft}{WarningInk}{to confirm}}
+% marks
+\newcommand{\yes}{{\color{Success}\faCheck}}
+\newcommand{\no}{{\color{Danger}\faTimes}}
+\newcommand{\todo}{{\color{AccentInk}$\square$}}
+% HTTP methods: \mGET ... or \method{POST}
+\newcommand{\mGET}{\pill{InfoSoft}{InfoInk}{GET}}
+\newcommand{\mPOST}{\pill{SuccessSoft}{SuccessInk}{POST}}
+\newcommand{\mPUT}{\pill{WarningSoft}{WarningInk}{PUT}}
+\newcommand{\mPATCH}{\pill{AccentTwoSoft}{AccentTwoInk}{PATCH}}
+\newcommand{\mDELETE}{\pill{DangerSoft}{DangerInk}{DELETE}}
+\newcommand{\method}[1]{\csname m#1\endcsname}
+
+% ------------------------------------------------------------- callouts
+% \begin{callout}[tcolorbox opts]{Family}{title}: Family is a colour with Soft/Ink variants
+% (Accent, AccentTwo, Danger, Warning, Success, Info).
+\newtcolorbox{callout}[3][]{enhanced,breakable,colback=#2Soft,colframe=#2,boxrule=0pt,leftrule=3pt,arc=1.5mm,
+  left=3.5mm,right=3mm,top=1.6mm,bottom=1.6mm,fontupper=\small,
+  title={#3},fonttitle=\sffamily\bfseries\small,coltitle=#2Ink,colbacktitle=#2Soft,titlerule=0pt,
+  toptitle=1mm,bottomtitle=-1mm,#1}
+\newenvironment{glance}{\begin{callout}{Accent}{\faEye\hspace{0.45em}At a glance}}{\end{callout}}
+\newenvironment{rulebox}[1][Rule]{\begin{callout}{Info}{\faGavel\hspace{0.45em}#1}}{\end{callout}}
+\newenvironment{secbox}[1][Security]{\begin{callout}{Danger}{\faShieldAlt\hspace{0.45em}#1}}{\end{callout}}
+\newenvironment{notebox}[1][Note]{\begin{callout}{Warning}{\faStickyNote\hspace{0.45em}#1}}{\end{callout}}
+\newenvironment{goodbox}[1][Outcome]{\begin{callout}{Success}{\faFlagCheckered\hspace{0.45em}#1}}{\end{callout}}
+\newenvironment{issuebox}[1][Known issue]{\begin{callout}{Danger}{\faBug\hspace{0.45em}#1}}{\end{callout}}
+\newenvironment{tipbox}[1][Tip]{\begin{callout}{Success}{\faLightbulb\hspace{0.45em}#1}}{\end{callout}}
+\newenvironment{inferbox}[1][Inferred from code]{\begin{callout}{AccentTwo}{\faSearch\hspace{0.45em}#1}}{\end{callout}}
+\newenvironment{filebox}[1][Where it lives]{\begin{callout}{Info}{\faFolderOpen\hspace{0.45em}#1}}{\end{callout}}
+
+% ------------------------------------------------------- known issues
+% \issue{SRV-03}: clickable pill that jumps to the register row; \issuelabel{SRV-03} goes in that row.
+\newcommand{\issue}[1]{\hyperref[iss:#1]{\pill{DangerSoft}{DangerInk}{\faBug\,#1}}}
+\newcommand{\issuelabel}[1]{\phantomsection\label{iss:#1}\textbf{\color{DangerInk}#1}}
+
+% --------------------------------------------------------- phase card
+% \phasecard{n}{title}{projects}{depends}{outcome}{design refs}{status pill}
+\newcommand{\phasecard}[7]{%
+\begin{tcolorbox}[enhanced,colback=Surface,colframe=LineStrong,boxrule=0.5pt,arc=2mm,left=0mm,right=3mm,top=0mm,bottom=0mm,
+  overlay={\fill[Accent] (frame.north west) rectangle ([xshift=2.1cm]frame.south west);
+           \node[text=white,font=\sffamily\bfseries\fontsize{26}{26}\selectfont] at ([xshift=1.05cm]frame.west) {#1};},
+  boxsep=2mm]
+\hspace*{2.3cm}\begin{minipage}{\dimexpr\linewidth-2.3cm}\sffamily\small
+\vspace{1.5mm}
+{\bfseries\large #2}\par\vspace{1.2mm}
+\begin{tabular}{@{}l@{\hspace{1.2em}}l@{}}
+{\color{InkSoft}\faProjectDiagram\ Project(s)} & #3\\[1pt]
+{\color{InkSoft}\faLink\ Depends on} & #4\\[1pt]
+{\color{InkSoft}\faBookOpen\ Design} & #6\\
+{\color{InkSoft}\faTasks\ Status} & #7\\
+\end{tabular}\par\vspace{1mm}
+{\color{SuccessInk}\faFlagCheckered\ \textbf{Outcome:}} #5\par\vspace{1.5mm}
+\end{minipage}
+\end{tcolorbox}}
+
+% ------------------------------------------------------------- listings
+\lstdefinelanguage{jsonc}{morestring=[b]",comment=[l]{//},morekeywords={true,false,null},sensitive=true}
+\lstdefinelanguage{plain}{}
+\lstdefinelanguage{js}{morekeywords={export,const,let,async,await,return,import,from,function,new,if,else,true,false,null,class,throw,try,catch},
+  morestring=[b]",morestring=[b]',morestring=[b]`,comment=[l]{//},morecomment=[s]{/*}{*/},sensitive=true}
+% Mark at the start of a wrapped code line. gldoc-slides.tex redefines it without colour:
+% Beamer's overlay-aware \color breaks inside listings' postbreak ("Missing number ... \kern").
+\providecommand{\gldocpostbreak}{\mbox{\textcolor{InkFaint}{$\hookrightarrow$}\space}}
+\lstdefinestyle{base}{
+  basicstyle=\ttfamily\footnotesize\color{Ink},columns=fullflexible,keepspaces=true,
+  breaklines=true,breakatwhitespace=false,postbreak=\gldocpostbreak,
+  showstringspaces=false,upquote=true,tabsize=2,
+  stringstyle=\color{AccentInk},commentstyle=\color{InkFaint}\itshape,
+  keywordstyle=\color{AccentTwo}\bfseries,
+  literate={→}{{$\rightarrow$}}1 {…}{{\ldots}}1 {•}{{\textbullet}}1 {≤}{{$\leq$}}1 {≥}{{$\geq$}}1
+           {∉}{{$\notin$}}1 {∈}{{$\in$}}1 {−}{{-}}1 {×}{{$\times$}}1 {§}{{\S}}1 {≈}{{$\approx$}}1 {↔}{{$\leftrightarrow$}}1 {✅}{{\checkmark}}1
+}
+% \begin{codebox}[title]{language} ... \end{codebox}   (languages: plain, js, jsonc, bash, Python, SQL, ...)
+\newtcblisting{codebox}[2][]{enhanced,listing only,breakable,colback=Sunken,colframe=LineStrong,boxrule=0.4pt,arc=1.5mm,
+  left=2.5mm,right=2mm,top=2.5mm,bottom=1mm,
+  fonttitle=\sffamily\scriptsize\bfseries,coltitle=AccentInk,colbacktitle=AccentSoft,
+  attach boxed title to top left={xshift=3mm,yshift=-2.2mm},boxed title style={boxrule=0pt,arc=1mm},
+  title={#1},listing options={style=base,language=#2}}
+
+% ---------------------------------------------------------------- tables
+\renewcommand{\arraystretch}{1.32}
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
+\setlength{\heavyrulewidth}{0.8pt}
+\setlength{\lightrulewidth}{0.4pt}
+\arrayrulecolor{LineStrong}
+\newcommand{\hd}[1]{{\sffamily\bfseries\small\color{AccentInk}#1}}
+\newcommand{\hrow}{\rowcolor{AccentSoft}}
+\newcommand{\grp}[2]{\multicolumn{#1}{@{}l}{\cellcolor{Sunken}\sffamily\bfseries\footnotesize\color{AccentInk}#2}\\}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newenvironment{tsmall}{\par\small\rowcolors{2}{Surface}{Sunken!60}}{\par}
+\newenvironment{tfoot}{\par\footnotesize\rowcolors{2}{Surface}{Sunken!60}}{\par}
+
+% ------------------------------------------------------------------ TikZ
+\tikzset{
+  >={Stealth[length=2.3mm,width=1.6mm]},
+  every picture/.append style={font=\sffamily},
+  base/.style={font=\sffamily\footnotesize,align=center,text=Ink},
+  box/.style={base,draw=LineStrong,fill=Surface,rounded corners=1.8mm,minimum height=8mm,inner sep=1.8mm,line width=0.55pt},
+  svc/.style={box,draw=Accent,fill=AccentSoft},
+  svctwo/.style={box,draw=AccentTwo,fill=AccentTwo!8},
+  dark/.style={box,draw=Sidebar,fill=Sidebar,text=white},
+  ok/.style={box,draw=Success,fill=SuccessSoft,text=SuccessInk},
+  warnb/.style={box,draw=Warning,fill=WarningSoft,text=WarningInk},
+  bad/.style={box,draw=Danger,fill=DangerSoft,text=DangerInk},
+  infob/.style={box,draw=Info,fill=InfoSoft,text=InfoInk},
+  muted/.style={box,draw=Line,fill=Sunken,text=InkSoft},
+  store/.style={base,cylinder,shape border rotate=90,aspect=0.22,draw=AccentTwo,fill=AccentTwo!10,minimum width=20mm,minimum height=13mm,line width=0.6pt},
+  cluster/.style={draw=LineStrong,dashed,rounded corners=3mm,inner sep=3.5mm,fill=Canvas,line width=0.6pt},
+  clabel/.style={font=\sffamily\bfseries\footnotesize,text=InkSoft},
+  flow/.style={->,line width=0.75pt,draw=InkSoft},
+  aflow/.style={flow,draw=Accent},
+  bflow/.style={flow,draw=AccentTwo},
+  gflow/.style={flow,draw=Success},
+  rflow/.style={flow,draw=Danger},
+  wflow/.style={flow,draw=Warning},
+  async/.style={flow,dashed},
+  lbl/.style={font=\sffamily\scriptsize,text=InkSoft,fill=Surface,inner sep=1.2pt,align=center,rounded corners=1pt},
+  lblc/.style={lbl,fill=Canvas},
+  num/.style={circle,fill=Accent,text=white,font=\sffamily\bfseries\scriptsize,inner sep=0pt,minimum size=4.6mm},
+  numb/.style={num,fill=AccentTwo},
+  decision/.style={base,diamond,aspect=2.2,draw=Warning,fill=WarningSoft,inner sep=0.8pt,text width=24mm,line width=0.55pt},
+  icon/.style={circle,fill=Accent,text=white,minimum size=9mm,inner sep=0pt,font=\large},
+  iconsoft/.style={circle,fill=AccentSoft,text=AccentInk,minimum size=8mm,inner sep=0pt},
+  tag/.style={font=\sffamily\bfseries\scriptsize,rounded corners=1.5pt,inner xsep=3pt,inner ysep=1.5pt},
+  % sequence diagrams
+  life/.style={draw=LineStrong,dashed,line width=0.6pt},
+  act/.style={fill=AccentSoft,draw=Accent,line width=0.4pt},
+  msg/.style={->,line width=0.7pt,draw=Ink},
+  ret/.style={->,line width=0.6pt,draw=InkSoft,dashed},
+  mtext/.style={font=\sffamily\scriptsize,text=Ink,fill=Surface,inner sep=1pt,align=center},
+  % state machines
+  state/.style={base,rounded corners=3mm,draw=Accent,fill=AccentSoft,text=AccentInk,font=\sffamily\bfseries\footnotesize,minimum height=9mm,minimum width=22mm,line width=0.7pt},
+  stateok/.style={state,draw=Success,fill=SuccessSoft,text=SuccessInk},
+  statebad/.style={state,draw=Danger,fill=DangerSoft,text=DangerInk},
+  statewarn/.style={state,draw=Warning,fill=WarningSoft,text=WarningInk},
+  statefinal/.style={state,double,double distance=1pt},
+  init/.style={circle,fill=Ink,minimum size=2.6mm,inner sep=0pt},
+  trans/.style={->,line width=0.7pt,draw=InkSoft},
+  % entity-relationship
+  erhead/.style={fill=AccentSoft,text width=42mm,align=left,inner sep=1.3mm,font=\sffamily\bfseries\footnotesize,text=AccentInk},
+  erbody/.style={fill=Surface,text width=42mm,align=left,inner sep=1.3mm,font=\ttfamily\scriptsize,text=Ink},
+  rel/.style={line width=0.6pt,draw=InkSoft},
+}
+\pgfplotsset{
+  every axis/.append style={/pgf/number format/assume math mode=true,font=\sffamily\scriptsize,axis line style={InkFaint},tick style={InkFaint},
+    grid style={Line},major grid style={Line},label style={text=InkSoft},tick label style={text=InkSoft}},
+}
+
+% sequence-diagram kit ------------------------------------------------------
+% \seqhead{name}{x}{label}{icon}{style}      a participant head at (x,0)
+\newcommand{\seqhead}[5]{%
+  \node[#5,minimum width=19mm,text width=19mm,inner sep=1.2mm,font=\sffamily\scriptsize\bfseries] (#1) at (#2,0) {#4\\#3};}
+% \seqlife{name}{bottom y}                   its dashed lifeline
+\newcommand{\seqlife}[2]{\draw[life] (#1.south) -- (#1.south |- 0,#2);}
+% \seqmsg[style]{from}{to}{y}{text}          style: msg (default), ret, aflow, bflow ...
+\newcommand{\seqmsg}[5][msg]{\draw[#1] (#2.south |- 0,#4) -- node[mtext,above=0.2pt] {#5} (#3.south |- 0,#4);}
+% \seqself{who}{y}{text}                     a self-call loop
+\newcommand{\seqself}[3]{\draw[msg] (#1.south |- 0,#2) -- ++(0.45,0) -- ++(0,-0.4) -- ++(-0.45,0);
+  \node[mtext,anchor=west,fill=none] at ([xshift=0.55cm]#1.south |- 0,#2-0.2) {#3};}
+% \seqnote{x}{y}{width}{text}{Family}         a coloured note
+\newcommand{\seqnote}[5]{\node[base,fill=#5Soft,draw=#5,rounded corners=1mm,text width=#3,font=\sffamily\scriptsize,text=#5Ink,inner sep=1.3mm] at (#1,#2) {#4};}
+
+% ER kit ------------------------------------------------------------------------
+% \erent{name}{(x,y)}{Model -> table}{field\\field\\...}: nodes name-h, name-b and the frame `name`
+\newcommand{\erent}[4]{%
+  \node[erhead] (#1-h) at #2 {#3};
+  \node[erbody,anchor=north] (#1-b) at (#1-h.south) {#4};
+  \draw[Accent,line width=0.4pt] (#1-h.south west) -- (#1-h.south east);
+  \node[draw=Accent,rounded corners=1.2mm,line width=0.6pt,fit=(#1-h)(#1-b),inner sep=0pt] (#1) {};}
+
+% wireframe kit (generic) --------------------------------------------------------
+% Units are cm. Draw pages on a 14-wide canvas and let adjustbox scale it.
+\newcommand{\wft}{\sffamily\fontsize{5.4}{6.2}\selectfont}
+\newcommand{\wfts}{\sffamily\fontsize{4.8}{5.6}\selectfont}
+\providecommand{\wfavatar}{JD}
+% \wfwindow{width}{height}: canvas + window chrome
+\newcommand{\wfwindow}[2]{%
+  \fill[Canvas,rounded corners=2.5mm] (0,0) rectangle (#1,#2);
+  \draw[LineStrong,rounded corners=2.5mm,line width=0.6pt] (0,0) rectangle (#1,#2);}
+% \wfbrowser{width}{height}{url}: canvas with a browser bar (traffic lights + address field)
+\newcommand{\wfbrowser}[3]{%
+  \fill[Canvas,rounded corners=2.5mm] (0,0) rectangle (#1,#2);
+  \fill[Sunken,rounded corners=2.5mm] (0,#2-0.5) rectangle (#1,#2);
+  \fill[Sunken] (0,#2-0.5) rectangle (#1,#2-0.3);
+  \draw[Line] (0,#2-0.5) -- (#1,#2-0.5);
+  \foreach \cc [count=\k] in {Danger,Warning,Success} \fill[\cc!70] (0.12+\k*0.2,#2-0.25) circle (0.06);
+  \node[anchor=west,draw=Line,fill=Surface,rounded corners=1.2mm,minimum height=0.3cm,minimum width=#1 cm-1.6cm,
+        font=\ttfamily\fontsize{5}{5}\selectfont,text=InkSoft,inner xsep=4pt] at (1.0,#2-0.25) {#3};
+  \draw[LineStrong,rounded corners=2.5mm,line width=0.6pt] (0,0) rectangle (#1,#2);}
+% \wfnav{height}{brand}{active label}{g/GROUP,i/Item,...}: dark app sidebar 3.3 wide from x=0
+%   g/ = group caption, i/ = item; the item whose label equals `active` is highlighted.
+\newcommand{\wfnav}[4]{%
+  \fill[Sidebar,rounded corners=2.5mm] (0,0) rectangle (3.3,#1);
+  \fill[Sidebar] (2.6,0) rectangle (3.3,#1);
+  \node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{7}{8}\selectfont] at (0.3,#1-0.45)
+     {\textcolor{Accent}{\faCube}\ #2};
+  \foreach \t/\l [count=\i] in {#4}{%
+    \pgfmathsetmacro{\yy}{#1-0.75-\i*0.37}
+    \if g\t
+      \node[anchor=west,text=SidebarInk!70,font=\sffamily\bfseries\fontsize{4.6}{5}\selectfont] at (0.3,\yy) {\l};
+    \else
+      \edef\cur{\l}\def\act{#3}%
+      \ifx\cur\act
+        \fill[SidebarRaised,rounded corners=1mm] (0.2,\yy-0.16) rectangle (3.1,\yy+0.16);
+        \fill[Accent] (0.2,\yy-0.12) rectangle (0.27,\yy+0.12);
+        \node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{5.6}{6}\selectfont] at (0.42,\yy) {\l};
+      \else
+        \node[anchor=west,text=SidebarInk,font=\sffamily\fontsize{5.6}{6}\selectfont] at (0.42,\yy) {\l};
+      \fi
+    \fi}%
+}
+% \wfheader{x0}{x1}{top}{title}{subtitle}: white page header with search, theme and avatar (\wfavatar)
+\newcommand{\wfheader}[5]{%
+  \fill[Surface] (#1,#3-0.85) rectangle (#2,#3);
+  \draw[Line] (#1,#3-0.85) -- (#2,#3-0.85);
+  \node[anchor=west,font=\sffamily\bfseries\fontsize{8.5}{9}\selectfont,text=Ink] at (#1+0.35,#3-0.33) {#4};
+  \node[anchor=west,font=\sffamily\fontsize{5.2}{6}\selectfont,text=InkSoft] at (#1+0.35,#3-0.63) {#5};
+  \node[circle,fill=AccentSoft,text=AccentInk,font=\sffamily\bfseries\fontsize{5}{5}\selectfont,inner sep=1.4pt] at (#2-0.4,#3-0.42) {\wfavatar};
+  \node[text=InkSoft,font=\fontsize{6}{6}\selectfont] at (#2-0.95,#3-0.42) {\faMoon};
+  \node[text=InkSoft,font=\fontsize{6}{6}\selectfont] at (#2-1.4,#3-0.42) {\faSearch};}
+% chips, buttons, badges (they draw nodes themselves: call them at picture level, never inside \node{...})
+\newcommand{\wfchip}[3]{\node[anchor=west,draw=LineStrong,fill=Surface,rounded corners=1mm,font=\sffamily\fontsize{5.2}{6}\selectfont,text=InkSoft,inner xsep=2.5pt,inner ysep=2pt] at (#1,#2) {#3};}
+\newcommand{\wfchipon}[3]{\node[anchor=west,draw=AccentBorder,fill=AccentSoft,rounded corners=1mm,font=\sffamily\fontsize{5.2}{6}\selectfont,text=AccentInk,inner xsep=2.5pt,inner ysep=2pt] at (#1,#2) {#3};}
+% \wfbtn{x}{y}{text}: primary, anchored at its EAST edge; \wfbtnghost, \wfbtndanger likewise
+\newcommand{\wfbtn}[3]{\node[anchor=east,fill=Accent,rounded corners=1mm,font=\sffamily\bfseries\fontsize{5.4}{6}\selectfont,text=white,inner xsep=3pt,inner ysep=2.2pt] at (#1,#2) {#3};}
+\newcommand{\wfbtnghost}[3]{\node[anchor=east,draw=LineStrong,fill=Surface,rounded corners=1mm,font=\sffamily\bfseries\fontsize{5.4}{6}\selectfont,text=Ink,inner xsep=3pt,inner ysep=2.2pt] at (#1,#2) {#3};}
+\newcommand{\wfbtndanger}[3]{\node[anchor=east,fill=Danger,rounded corners=1mm,font=\sffamily\bfseries\fontsize{5.4}{6}\selectfont,text=white,inner xsep=3pt,inner ysep=2.2pt] at (#1,#2) {#3};}
+% \wfbadge{x}{y}{Family}{text}
+\newcommand{\wfbadge}[4]{\node[anchor=west,fill=#3Soft,text=#3Ink,rounded corners=0.8mm,font=\sffamily\bfseries\fontsize{4.4}{5}\selectfont,inner xsep=2pt,inner ysep=1.2pt] at (#1,#2) {#4};}
+% \wfbox{x0}{y0}{x1}{y1}{label}: grey placeholder (image, chart); \wfcard: white card; \wfline: text line
+\newcommand{\wfbox}[5]{\draw[Line,fill=Sunken,rounded corners=1mm] (#1,#2) rectangle (#3,#4);
+  \node[font=\sffamily\fontsize{4.8}{5.6}\selectfont,text=InkFaint,align=center] at ($(#1,#2)!0.5!(#3,#4)$) {#5};}
+\newcommand{\wfcard}[4]{\draw[Line,fill=Surface,rounded corners=1.2mm] (#1,#2) rectangle (#3,#4);}
+\newcommand{\wfline}[3]{\fill[Line,rounded corners=0.4mm] (#1,#2-0.035) rectangle (#1+#3,#2+0.035);}
+% \wfinput{x}{y}{width}{placeholder}: a form field
+\newcommand{\wfinput}[4]{\draw[LineStrong,fill=Surface,rounded corners=0.8mm] (#1,#2-0.15) rectangle (#1+#3,#2+0.15);
+  \node[anchor=west,font=\sffamily\fontsize{4.8}{5.6}\selectfont,text=InkFaint] at (#1+0.05,#2) {#4};}
+% \wfthead{x0}{x1}{y}{x/label,...}: a table header row (draw the rows by hand)
+\newcommand{\wfthead}[4]{%
+  \fill[Sunken] (#1,#3-0.15) rectangle (#2,#3+0.15);
+  \foreach \hx/\hl in {#4} {\node[anchor=west,font=\sffamily\bfseries\fontsize{4.6}{5}\selectfont,text=InkSoft] at (\hx,#3) {\hl};}}
+% numbered callouts: \wfcallout{n}{x}{y} in the picture, \wfnum{n} in text and legends
+\DeclareRobustCommand{\wfnum}[1]{\tikz[baseline=(c.base)]\node[circle,fill=Accent,text=white,font=\sffamily\bfseries\fontsize{5}{5}\selectfont,inner sep=0.9pt,minimum size=2.9mm] (c) {#1};}
+\newcommand{\wfcallout}[3]{\node[circle,fill=Accent,draw=white,line width=0.6pt,text=white,font=\sffamily\bfseries\fontsize{5}{5}\selectfont,inner sep=0.9pt,minimum size=3mm] at (#2,#3) {#1};}
+% \wfpage{client}{path}: after \caption in a wireframe figure; sets the label wf:client:path
+% (lets a coverage script check that every route has a wireframe).
+\newcommand{\wfpage}[2]{\label{wf:#1:#2}}

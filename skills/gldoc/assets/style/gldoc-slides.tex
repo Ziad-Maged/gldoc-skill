@@ -1,0 +1,47 @@
+% =====================================================================
+%  gldoc-slides.tex: the Beamer layer of the gldoc house style (pdflatex).
+%  The deck's class line must pass the xcolor options:
+%    \PassOptionsToPackage{obeyspaces,spaces}{url}
+%    \documentclass[11pt,aspectratio=169,xcolor={table,dvipsnames}]{beamer}
+%    \input{style/gldoc-slides}
+%  Loads the palette and gldoc-core.tex (same macros, callouts, pills and TikZ
+%  styles as the document), then the metropolis theme coloured with the tokens.
+%  Not available in slides: enumitem lists (checks/ticks/crosses, wflegend),
+%  xltabular, apiroute, \part pages, the index. Frames holding codebox or
+%  \code with special characters need [fragile].
+% =====================================================================
+\input{style/gldoc-palette}
+% must precede gldoc-core (see \gldocpostbreak there)
+\newcommand{\gldocpostbreak}{\mbox{$\hookrightarrow$\space}}
+\input{style/gldoc-core}
+
+\usetheme[progressbar=frametitle,sectionpage=progressbar,numbering=fraction]{metropolis}
+
+% ---------------------------------------------------------- beamer colours
+\setbeamercolor{normal text}{fg=Ink,bg=Surface}
+\setbeamercolor{frametitle}{fg=white,bg=Sidebar}
+\setbeamercolor{progress bar}{fg=Accent,bg=SidebarLine}
+\setbeamercolor{progress bar in head/foot}{fg=Accent,bg=Line}
+\setbeamercolor{progress bar in section page}{fg=Accent,bg=Line}
+\setbeamercolor{alerted text}{fg=AccentInk}
+\setbeamercolor{example text}{fg=SuccessInk}
+\setbeamercolor{title separator}{fg=Accent}
+\setbeamercolor{section title}{fg=Ink}
+\setbeamercolor{itemize item}{fg=Accent}
+\setbeamercolor{itemize subitem}{fg=InkFaint}
+\setbeamercolor{enumerate item}{fg=AccentInk}
+\setbeamercolor{page number in head/foot}{fg=InkFaint}
+\setbeamercolor{block title}{fg=AccentInk,bg=AccentSoft}
+\setbeamercolor{block body}{fg=Ink,bg=Sunken}
+\setbeamertemplate{itemize item}{\color{Accent}\small$\bullet$}
+\setbeamertemplate{itemize subitem}{\color{InkFaint}\scriptsize$\blacktriangleright$}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamerfont{page number in head/foot}{size=\tiny}
+\setbeamerfont{caption}{size=\scriptsize}
+\setbeamercolor{caption name}{fg=AccentInk}
+\metroset{block=fill}
+\setlength{\parskip}{0.3em}
+\hypersetup{colorlinks=true,linkcolor=AccentInk,urlcolor=AccentInk}
+
+% \gldocfig{max height}{tikz code}: a figure scaled to fit the frame (keeps catcodes, unlike \resizebox)
+\newcommand{\gldocfig}[2]{\begin{center}\begin{adjustbox}{max width=\linewidth,max height=#1}#2\end{adjustbox}\end{center}}

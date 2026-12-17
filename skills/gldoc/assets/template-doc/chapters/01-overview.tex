@@ -1,0 +1,50 @@
+\chapter{Overview}
+\label{ch:overview}
+\index{overview}
+
+% Replace this skeleton with the real chapter. Keep the pattern: a glance box,
+% then a figure for every concept, then a table where facts repeat, then the files.
+\begin{glance}
+\begin{itemize}
+  \item One sentence per key fact a reader needs from this chapter.
+  \item Numbers only when a named command produced them (say which in the caption).
+\end{itemize}
+\end{glance}
+
+\section{The pieces}
+\label{sec:pieces}
+
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}
+  \node[box,text width=30mm] (cl) at (0,0) {{\color{Accent}\Large\faDesktop}\\[2pt]\textbf{Client}};
+  \node[svc,text width=30mm] (api) at (5,0) {{\Large\faServer}\\[2pt]\textbf{API}};
+  \node[store] (db) at (10,0) {Database};
+  \draw[aflow] (cl) -- node[lbl,above] {\code{/api}} (api);
+  \draw[flow] (api) -- node[lbl,above] {queries} (db);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{The pieces of the system and how they talk to each other.}
+\label{fig:pieces}
+\end{figure}
+
+\begin{tsmall}
+\begin{xltabular}{\linewidth}{@{}L{3.2cm}L{3.0cm}Y@{}}
+\caption{The pieces.}\label{tab:pieces}\\
+\toprule
+\hrow \hd{Piece} & \hd{Stack} & \hd{Role}\\
+\midrule\endfirsthead
+\multicolumn{3}{@{}l}{\footnotesize\itshape\color{InkSoft}Table \thetable\ (continued)}\\
+\toprule
+\hrow \hd{Piece} & \hd{Stack} & \hd{Role}\\
+\midrule\endhead
+Client & --- & ---\\
+API & --- & ---\\
+\bottomrule
+\end{xltabular}
+\end{tsmall}
+
+\begin{filebox}
+\code{src/} (replace with the real files).
+\end{filebox}

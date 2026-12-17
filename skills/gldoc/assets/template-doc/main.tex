@@ -1,0 +1,35 @@
+% !TeX program = pdflatex
+% =====================================================================
+%  @@TITLE@@
+% ---------------------------------------------------------------------
+%  Build:   tools/build.sh                (TeX Live gate + lint + latexmk + copy PDF)
+%  Manual:  latexmk -pdf -outdir=build @@MAIN@@.tex
+%  Partial: uncomment \includeonly below (references to excluded chapters show ??).
+%  House style: style/ (gldoc). Maintenance rules and chapter map: CLAUDE.md
+% =====================================================================
+\PassOptionsToPackage{obeyspaces,spaces}{url}
+\documentclass[11pt,a4paper,oneside,openany]{report}
+\input{preamble}
+
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+
+% \includeonly{chapters/00-frontmatter,chapters/01-overview}
+
+\begin{document}
+
+\include{chapters/00-frontmatter}
+
+% =====================================================================
+\part[What it is, how its pieces fit together, and how to run it.]{Overview}
+% =====================================================================
+\include{chapters/01-overview}
+
+\appendix
+\include{chapters/A-glossary}
+\include{chapters/B-issues}
+\include{chapters/C-history}
+@@SAMPLER@@
+\printindex
+
+\end{document}

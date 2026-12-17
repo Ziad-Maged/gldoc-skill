@@ -1,0 +1,10 @@
+% Project preamble: metadata, the gldoc house style, then this project's own macros.
+% style/ is a copy of the gldoc skill's style (gldoc @@GLDOC_VERSION@@, palette @@PALETTE@@): do not
+% fork it here; project-specific macros go at the end of this file.
+\input{meta}
+\input{style/gldoc-doc}
+@@ADDON@@
+% ---- project macros ---------------------------------------------------------
+% Use only the semantic colour names (Accent, Info, Danger...); give each recurring
+% actor/component a pill and a colour, e.g.
+%   \colorlet{ProjApi}{AccentTwo}  \newcommand{\pAPI}{\pill{ProjApi}{white}{API}}

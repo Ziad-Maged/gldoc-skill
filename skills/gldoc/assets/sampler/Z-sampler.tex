@@ -1,0 +1,264 @@
+% =====================================================================
+%  Style sampler: every gldoc macro in use. Added by `new_doc.py --sampler`.
+%  It is a visual catalogue and a compile test; remove the \include line
+%  from the main file before the document ships.
+% =====================================================================
+\chapter{Style sampler}
+\label{app:sampler}
+
+\begin{glance}
+\begin{itemize}
+  \item Every component of the gldoc house style, rendered once: pills, callouts, lists, tables, code, diagrams, charts and wireframes.
+  \item Copy a block from \code{chapters/Z-sampler.tex} as the starting point for a new figure.
+\end{itemize}
+\end{glance}
+
+\section{Inline elements}
+\label{sec:sampler-inline}
+A \term{term}, a path \code{src/routes/admin.js}, a variable \env{SESSION_SECRET}, a file reference \fileref{src/app.js}{12--40}, a project \proj{Server}, an indexed \ix{word} and an indexed path \ixc{tools/build.sh}. A known issue: \issue{DEMO-01}.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}L{3.6cm}Y@{}}
+\toprule
+\hrow \hd{Family} & \hd{Pills}\\
+\midrule
+Levels & \LOW\ \MEDIUM\ \HIGH\ \CRITICAL\\
+Reversibility & \REV\ \PART\ \IRREV\ \READ\\
+Severities & \sevDebug\ \sevInfo\ \sevWarn\ \sevError\ \sevCritical\\
+Status & \NOTSTARTED\ \INPROGRESS\ \DONE\ \TOCONFIRM\\
+HTTP methods & \mGET\ \mPOST\ \mPUT\ \mPATCH\ \mDELETE\ \method{GET}\\
+Marks & \yes\ \no\ \todo\\
+Custom & \pill{AccentTwo}{white}{CUSTOM}\ \pill{InfoSoft}{InfoInk}{soft}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Callouts and lists}
+\label{sec:sampler-callouts}
+\begin{rulebox}[A rule]
+Rules the reader must follow.
+\end{rulebox}
+\begin{secbox}
+Security consequences.
+\end{secbox}
+\begin{notebox}
+A caveat.
+\end{notebox}
+\begin{goodbox}
+The outcome of a phase.
+\end{goodbox}
+\begin{issuebox}[Known issue \issue{DEMO-01}]
+What the code does wrong, with a pointer to the register.
+\end{issuebox}
+\begin{tipbox}
+A shortcut.
+\end{tipbox}
+\begin{inferbox}
+Implied by the code, not proven by it.
+\end{inferbox}
+\begin{filebox}
+\code{src/app.js}, \code{src/routes/}.
+\end{filebox}
+\begin{callout}{AccentTwo}{\faStar\hspace{0.45em}A generic callout}
+Any colour family with \code{Soft} and \code{Ink} variants.
+\end{callout}
+
+\begin{minipage}[t]{0.32\linewidth}
+\begin{checks}
+  \item Run the build
+  \item Look at the pages
+\end{checks}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+\begin{ticks}
+  \item Supported
+\end{ticks}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+\begin{crosses}
+  \item Not supported
+\end{crosses}
+\end{minipage}
+
+\phasecard{1}{A delivery phase}{\proj{Server}, \proj{Client}}{nothing}{What exists when the phase ends.}{\S\ref{sec:sampler-inline}}{\INPROGRESS}
+
+\section{Tables and code}
+\label{sec:sampler-tables}
+\begin{tsmall}
+\begin{xltabular}{\linewidth}{@{}L{1.3cm}L{4.4cm}YC{1.6cm}@{}}
+\caption{A long table: alternating rows, group rows, a ``(continued)'' head on every page.}\label{tab:sampler}\\
+\toprule
+\hrow \hd{Method} & \hd{Path} & \hd{Purpose} & \hd{Level}\\
+\midrule\endfirsthead
+\multicolumn{4}{@{}l}{\footnotesize\itshape\color{InkSoft}Table \thetable\ (continued)}\\
+\toprule
+\hrow \hd{Method} & \hd{Path} & \hd{Purpose} & \hd{Level}\\
+\midrule\endhead
+\grp{4}{Accounts}
+\mPOST & \code{/api/auth/login} & Sign in with a password. & \LOW\\
+\mDELETE & \code{/api/users/:id} & Delete a user and everything they own. & \HIGH\\
+\grp{4}{Demo register row}
+\issuelabel{DEMO-01} & \code{src/app.js} & A register row (in a real document it lives in Appendix~\ref{app:issues}). & \MEDIUM\\
+\bottomrule
+\end{xltabular}
+\end{tsmall}
+
+\begin{codebox}[src/app.js]{js}
+// a comment
+export const app = express();
+app.use("/api", router); // → mounted
+\end{codebox}
+
+\begin{apiroute}{POST}{/api/auth/login}{\pill{Sunken}{InkSoft}{public}}
+\begin{epfields}
+  \epf{Handler}{\code{authController.login}}
+  \epf{Body}{\code{{username, password}}}
+  \epf{Success}{200 \code{{user}}}
+  \epf{Errors}{401 wrong password \issue{DEMO-01}}
+\end{epfields}
+\end{apiroute}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.6\linewidth}
+\dirtree{%
+.1 project/.
+.2 src/\DTcomment{application code}.
+.3 app.js\DTcomment{Express app}.
+.2 tools/\DTcomment{build and checks}.
+}
+\end{minipage}
+\caption{An annotated directory tree (\code{dirtree}).}
+\label{fig:sampler-tree}
+\end{figure}
+
+\section{Diagrams}
+\label{sec:sampler-diagrams}
+
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}
+  \node[box,text width=26mm] (c) at (0,0) {{\color{Accent}\Large\faDesktop}\\[2pt]\textbf{Client}};
+  \node[svc,text width=26mm] (a) at (4.6,0) {\textbf{API}\\{\scriptsize Express}};
+  \node[svctwo,text width=26mm] (w) at (4.6,-2.2) {\textbf{Worker}};
+  \node[store] (db) at (9.2,0) {Postgres};
+  \node[muted,text width=22mm] (x) at (9.2,-2.2) {\faPaypal\ PayPal};
+  \node[decision] (d) at (0,-2.6) {Signed in?};
+  \begin{scope}[on background layer]
+    \node[cluster,fit=(a)(w)] (cl) {};
+  \end{scope}
+  \node[clabel,anchor=south west] at (cl.north west) {Server};
+  \draw[aflow] (c) -- node[lbl,above] {\code{/api}} (a);
+  \draw[flow] (a) -- (db);
+  \draw[bflow] (w) -- node[lbl,above] {webhooks} (x);
+  \draw[async] (a) -- node[lbl,right] {jobs} (w);
+  \draw[gflow] (d) -- node[lbl,above] {yes} (c.south -| d.north) ;
+  \draw[rflow] (d.east) -- node[lbl,below] {no} ++(1.6,0);
+  \node[num] at (2.3,0.85) {1}; \node[numb] at (7,0.85) {2};
+  \node[ok] at (12.4,0.6) {ok}; \node[warnb] at (12.4,-0.4) {warnb};
+  \node[bad] at (12.4,-1.4) {bad}; \node[infob] at (12.4,-2.4) {infob};
+  \node[dark] at (12.4,-3.4) {dark};
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Architecture: node styles, a cluster, arrow styles and numbered steps.}
+\label{fig:sampler-arch}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}
+  \seqhead{c}{0}{Browser}{\faDesktop}{box}
+  \seqhead{s}{6}{API}{\faServer}{svc}
+  \seqhead{d}{12}{Database}{\faDatabase}{svctwo}
+  \foreach \n in {c,s,d} {\seqlife{\n}{-5.2}}
+  \seqmsg{c}{s}{-1.3}{\code{POST /api/auth/login}}
+  \seqself{s}{-1.9}{validate the body}
+  \seqmsg{s}{d}{-3.0}{find user}
+  \seqmsg[ret]{d}{s}{-3.6}{row}
+  \seqmsg[ret]{s}{c}{-4.6}{200 + session cookie}
+  \seqnote{10.4}{-2.0}{22mm}{Notes take a colour family.}{Warning}
+\end{tikzpicture}
+\end{adjustbox}
+\caption{A sequence diagram (\code{seqhead}, \code{seqlife}, \code{seqmsg}, \code{seqself}, \code{seqnote}).}
+\label{fig:sampler-seq}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[node distance=12mm and 26mm]
+  \node[init] (i) {};
+  \node[state,right=of i] (p) {PENDING};
+  \node[stateok,right=of p] (c) {COMPLETED};
+  \node[statebad,below=of p] (x) {CANCELLED};
+  \node[statewarn,below=of c] (r) {REFUNDED};
+  \draw[trans] (i) -- (p);
+  \draw[trans] (p) -- node[lbl,above] {paid} (c);
+  \draw[trans] (p) -- node[lbl,left] {timeout} (x);
+  \draw[trans] (c) -- node[lbl,right] {refund} (r);
+\end{tikzpicture}
+\hspace{1.5cm}
+\begin{tikzpicture}
+  \erent{u}{(0,0)}{User \textrightarrow\ users}{id uuid PK\\username text\\role text}
+  \erent{o}{(5.5,0)}{Order \textrightarrow\ orders}{id uuid PK\\user\_id uuid FK\\status text}
+  \draw[rel] (u) -- node[lbl,above] {1 : n} (o);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{A state machine and an ER pair (\code{erent}).}
+\label{fig:sampler-state}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar,width=11cm,height=5cm,bar width=9pt,symbolic x coords={Server,Store,Admin,Games},xtick=data,
+  ymin=0,ylabel={lines of code (illustrative)},nodes near coords,nodes near coords style={font=\sffamily\tiny,text=InkSoft},
+  ymajorgrids,axis x line*=bottom,axis y line*=left]
+  \addplot[fill=Accent,draw=none] coordinates {(Server,28) (Store,18) (Admin,24) (Games,15)};
+\end{axis}
+\end{tikzpicture}
+\caption{A pgfplots chart in the house colours (values illustrative).}
+\label{fig:sampler-chart}
+\end{figure}
+
+\section{Wireframes}
+\label{sec:sampler-wire}
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}
+  \wfbrowser{14}{8.6}{app.example.com/users}
+  \wfnav{8.1}{Example Admin}{Users}{g/OVERVIEW,i/Dashboard,g/PEOPLE,i/Users,i/Teams,g/SYSTEM,i/Settings}
+  \wfheader{3.3}{14}{8.1}{Users}{Everyone who can sign in}
+  \wfchipon{3.6}{6.85}{All}\wfchip{4.3}{6.85}{Active}\wfchip{5.2}{6.85}{Disabled}
+  \wfbtn{13.7}{6.85}{+ New user}\wfbtnghost{12.2}{6.85}{Export}
+  \wfinput{3.6}{6.25}{4}{Search by name\dots}
+  \wfcard{3.6}{0.4}{13.7}{5.9}
+  \wfthead{3.6}{13.7}{5.6}{3.8/User,7.2/Role,9.6/Status,12/Actions}
+  \foreach \r [count=\i] in {omar,layla,karim}{
+    \pgfmathsetmacro{\yy}{5.6-\i*0.55}
+    \node[anchor=west,font=\wft] at (3.8,\yy) {\r};
+    \wfbadge{7.2}{\yy}{Info}{ADMIN}
+    \wfbadge{9.6}{\yy}{Success}{ACTIVE}
+    \wfbtndanger{13.5}{\yy}{Delete}
+    \draw[Line] (3.6,\yy-0.27) -- (13.7,\yy-0.27);
+  }
+  \wfbox{3.9}{0.7}{8.5}{3.3}{chart placeholder}
+  \wfline{9}{2.8}{3.5}\wfline{9}{2.5}{2.6}\wfline{9}{2.2}{3.1}
+  \wfcallout{1}{3.0}{7.65}\wfcallout{2}{3.45}{6.85}\wfcallout{3}{13.85}{6.85}\wfcallout{4}{13.85}{4.5}
+\end{tikzpicture}
+\end{adjustbox}
+\vspace{2pt}
+{\small\begin{wflegend}
+  \item \code{Sidebar.tsx}: navigation groups; the active page is highlighted.
+  \item \code{FilterChips.tsx}: status filter.
+  \item \code{UsersPage.tsx}: primary and ghost buttons.
+  \item \code{UserRow.tsx}: destructive row action.
+\end{wflegend}}
+\caption{A wireframe: browser frame, sidebar, header, chips, buttons, table, badges, placeholders, numbered callouts and their legend.}
+\wfpage{admin}{/users}
+\label{fig:sampler-wire}
+\end{figure}

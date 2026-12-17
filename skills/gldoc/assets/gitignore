@@ -1,0 +1,20 @@
+# gldoc: latexmk output and aux files (the built PDFs at the root stay tracked)
+build/
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.out
+*.toc
+*.lof
+*.lot
+*.idx
+*.ilg
+*.ind
+*.synctex.gz
+*.nav
+*.snm
+*.vrb
+__pycache__/
+.DS_Store
+*~

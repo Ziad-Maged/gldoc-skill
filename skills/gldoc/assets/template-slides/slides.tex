@@ -1,0 +1,87 @@
+% !TeX program = pdflatex
+% =====================================================================
+%  @@TITLE@@: slide deck (Beamer + metropolis, gldoc house style)
+% ---------------------------------------------------------------------
+%  Build:   tools/build.sh slides
+%  Same macros, callouts, pills and TikZ styles as the document (style/gldoc-core.tex).
+%  Not available here: checks/ticks/crosses lists, wflegend, xltabular, apiroute, \part.
+%  A frame with codebox, \lstinline or tricky \code needs [fragile].
+%  One idea per frame; a figure frame scales its picture with \gldocfig{max height}{...}.
+% =====================================================================
+\PassOptionsToPackage{obeyspaces,spaces}{url}
+\documentclass[11pt,aspectratio=169,xcolor={table,dvipsnames}]{beamer}
+\input{meta}
+\input{style/gldoc-slides}
+@@ADDON@@
+
+\title{\doctitle}
+\subtitle{\docsubtitle}
+\author{\docauthor}
+\date{Version \docversion\ \textperiodcentered\ \docdate}
+
+\begin{document}
+
+\maketitle
+
+\begin{frame}{At a glance}
+\begin{glance}
+\begin{itemize}
+  \item One sentence per key fact the audience should leave with.
+  \item The whole deck follows the document; numbers come from a named command.
+\end{itemize}
+\end{glance}
+\end{frame}
+
+\section{Overview}
+
+\begin{frame}{The pieces}
+\gldocfig{0.7\textheight}{%
+\begin{tikzpicture}
+  \node[box,text width=30mm] (cl) at (0,0) {{\color{Accent}\Large\faDesktop}\\[2pt]\textbf{Client}};
+  \node[svc,text width=30mm] (api) at (5,0) {{\Large\faServer}\\[2pt]\textbf{API}};
+  \node[store] (db) at (10,0) {Database};
+  \draw[aflow] (cl) -- node[lbl,above] {\code{/api}} (api);
+  \draw[flow] (api) -- node[lbl,above] {queries} (db);
+\end{tikzpicture}}
+\begin{notebox}[Why it matters]
+Keep callouts short on slides: one or two lines.
+\end{notebox}
+\end{frame}
+
+\begin{frame}{A flow, step by step}
+\gldocfig{0.78\textheight}{%
+\begin{tikzpicture}
+  \seqhead{c}{0}{Browser}{\faDesktop}{box}
+  \seqhead{s}{6}{API}{\faServer}{svc}
+  \foreach \n in {c,s} {\seqlife{\n}{-3.4}}
+  \seqmsg{c}{s}{-1.3}{\code{POST /api/login}}
+  \seqself{s}{-1.9}{check the password}
+  \seqmsg[ret]{s}{c}{-3.0}{200 + cookie}
+\end{tikzpicture}}
+\end{frame}
+
+\begin{frame}{Facts in a table}
+\centering\small
+\begin{tabular}{@{}L{2.2cm}L{5cm}C{2cm}@{}}
+\toprule
+\hrow \hd{Method} & \hd{Path} & \hd{Status}\\
+\midrule
+\mGET & \code{/api/users} & \DONE\\
+\mPOST & \code{/api/users} & \INPROGRESS\\
+\mDELETE & \code{/api/users/:id} & \NOTSTARTED\\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}[fragile]{Code}
+\begin{codebox}[src/app.js]{js}
+export const app = express();
+app.use("/api", router);
+\end{codebox}
+\end{frame}
+
+\begin{frame}[standout]
+Questions?
+\end{frame}
+
+\end{document}

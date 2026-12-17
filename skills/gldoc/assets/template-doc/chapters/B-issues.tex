@@ -1,0 +1,27 @@
+\chapter{Known-issues register}
+\label{app:issues}
+\index{known-issues register}
+
+\begin{glance}
+\begin{itemize}
+  \item Every place where the system is wrong, surprising, dead, or out of step with another document. The chapters describe it \emph{as it is} and point here with an \code{issue} tag.
+  \item Nothing here was fixed by the documentation work: each row is a candidate task for its owner.
+  \item IDs are stable (\code{PREFIX-NN}, one prefix per component, \code{DOC} for documentation drift). A fixed issue keeps its row, marked \DONE, until the next major version.
+\end{itemize}
+\end{glance}
+
+\begin{tfoot}
+\begin{xltabular}{\linewidth}{@{}L{1.45cm}L{3.6cm}C{1.55cm}YL{1.2cm}@{}}
+\caption{Known issues, by component.}\label{tab:issues}\\
+\toprule
+\hrow \hd{ID} & \hd{Where} & \hd{Severity} & \hd{Issue and impact} & \hd{See}\\
+\midrule\endfirsthead
+\multicolumn{5}{@{}l}{\footnotesize\itshape\color{InkSoft}Table \thetable\ (continued)}\\
+\toprule
+\hrow \hd{ID} & \hd{Where} & \hd{Severity} & \hd{Issue and impact} & \hd{See}\\
+\midrule\endhead
+\grp{5}{Documentation drift}
+% \issuelabel{DOC-01} & \code{README.md} & \LOW & What is wrong, and what it costs a reader. & \ref{ch:overview}\\
+\bottomrule
+\end{xltabular}
+\end{tfoot}

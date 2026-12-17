@@ -1,0 +1,18 @@
+{
+  "name": "gldoc",
+  "owner": { "name": "Ziad Maged" },
+  "metadata": {
+    "description": "gldoc: visual-first LaTeX documentation and slide decks for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "gldoc",
+      "source": "./",
+      "description": "Visual-first technical documentation and slide decks in LaTeX (pdflatex report + Beamer deck, one design system, gated build). Requires a full TeX Live.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "keywords": ["latex", "documentation", "beamer", "tikz", "pdf"],
+      "category": "documentation"
+    }
+  ]
+}

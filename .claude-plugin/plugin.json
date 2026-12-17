@@ -1,0 +1,10 @@
+{
+  "name": "gldoc",
+  "version": "1.0.0",
+  "description": "Visual-first technical documentation and slide decks in LaTeX: a pdflatex report and a Beamer deck sharing one design system (semantic palette, callouts, pills, TikZ diagram and wireframe kits), a scaffolder, a lint and a gated build. Requires a full TeX Live.",
+  "author": { "name": "Ziad Maged" },
+  "homepage": "https://github.com/Ziad-Maged/gldoc-skill",
+  "repository": "https://github.com/Ziad-Maged/gldoc-skill",
+  "license": "MIT",
+  "keywords": ["latex", "documentation", "beamer", "tikz", "pdf", "technical-writing", "skill"]
+}
