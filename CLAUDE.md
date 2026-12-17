@@ -6,7 +6,7 @@ A public, stand-alone **Claude Code skill and plugin** for visual-first LaTeX do
 - **Must stay generic:** no references to any particular product, company or private project in any file (style comments, examples, references, templates). Example data is fictional (`app.example.com`, `sara`, `ABCD-xxxx`).
 - **Palette:** `panel` (light dashboard theme, indigo/violet, near-black sidebar) is the default; `neutral` is the alternative. Tokens live in their own files (`assets/style/palettes/`).
 - **Gate:** refuses to run without a **full TeX Live** (`texlive-full` / `scheme-full` / `texlive-scheme-full`) plus a sanity check (engines, TeX Live ≥ 2023, every package the style loads). No override, by decision (2026-12-17). **Future work:** an opt-in `--allow-partial` override, then possibly a packages-only check.
-- **Status (2026-12-17): v1.0.0**, not yet pushed or published.
+- **Status (2026-12-17): v1.0.0**, pushed to `master` (`ca1fec7`); not yet published as a plugin.
 
 ---
 
@@ -50,6 +50,6 @@ Last run (2026-12-17, v1.0.0): t1 documentation 16 pages + slides 8, t2 slides 8
 
 ## Known issues and notes
 - `tlmgr`/`rpm` detection paths in the gate follow the tools' documented behaviour but were only exercised on Debian (`texlive-full` 2025).
-- The plugin manifests have not been tested with `/plugin marketplace add` yet (the repo is not pushed).
+- The plugin manifests have not been tested with `/plugin marketplace add` yet.
 - No eval set (`evals/`) yet; the skill description has not been run through a trigger optimiser.
 - No CI: a full TeX Live image is several GB.
